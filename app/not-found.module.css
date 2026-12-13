@@ -1,0 +1,33 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: min(760px, 100svh);
+  overflow: clip;
+  padding: 125px 24px 75px;
+  color: var(--ink);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 91% 87%, #899fea80, transparent 57%),
+    radial-gradient(ellipse at 9% 12%, #f8caaa9c, transparent 54%),
+    #fff4e8;
+}
+
+.content { display: grid; justify-items: center; }
+.coda { width: 110px; margin-bottom: 12px; }
+.content h1 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: clamp(51px, 10vw, 125px);
+  font-weight: 800;
+  letter-spacing: -0.085em;
+  line-height: 0.94;
+}
+
+.content > p:not(:global(.section-label)) {
+  margin: 16px 0 23px;
+  color: #4a4652;
+  font-size: clamp(15px, 1.8vw, 20px);
+}

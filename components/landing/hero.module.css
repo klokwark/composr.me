@@ -1,0 +1,208 @@
+.hero { position: relative; background: #23242d; }
+
+.stage {
+  --paper: #fbf8f3;
+  --progress: 0;
+  position: relative;
+  top: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: max(580px, 96svh);
+  padding: clamp(109px, 13vh, 142px) 25px clamp(67px, 10vh, 100px);
+  overflow: clip;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.grain, .wash, .perspective, .space, .veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grain {
+  z-index: -3;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #58406e11 calc(10% - 1px) 10%),
+    radial-gradient(ellipse at 9% 60%, #ebd8d1, transparent 53%),
+    radial-gradient(ellipse at 93% 63%, #e6deef, transparent 51%);
+  opacity: clamp(0, calc(0.76 - var(--progress)), 0.76);
+}
+
+.wash {
+  z-index: -2;
+  opacity: clamp(0, calc((var(--progress) - 0.28) * 1.58), 1);
+  background: #23242d;
+}
+
+.perspective {
+  z-index: -1;
+  container-type: size;
+  opacity: clamp(0.44, calc(1.38 - var(--progress) * 0.79), 1);
+}
+
+.veil {
+  z-index: -1;
+  opacity: clamp(0.08, calc((0.99 - var(--progress)) * 2.75), 1);
+  background: radial-gradient(ellipse 45% 45% at 50% 49%, var(--paper) 38%, #fbf8f3ed 63%, #fbf8f300 100%);
+}
+
+.vanishingPoint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84vmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e4d1f58a 0%, #a88cf04f 13%, #8160bf32 29%, transparent 69%);
+  opacity: clamp(0, calc((var(--progress) - 0.16) * 2.4), 0.72);
+  transform: translate(-50%, -50%);
+}
+
+.frame {
+  --scale: clamp(0.46, calc(1050 / (1050 - var(--depth) - var(--progress) * var(--travel))), 1.82);
+  --spread: clamp(0.7, calc(1.05 - var(--progress) * 0.45 + (var(--scale) - 0.9) * 0.49), 1.3);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(118px, var(--card-width), 365px);
+  aspect-ratio: 1.34;
+  overflow: hidden;
+  border: 1px solid #fff9;
+  border-radius: 8% 11% 13% 9% / 11% 15% 19% 13%;
+  background: #3c3650;
+  box-shadow: 0 8px 26px #28223b24;
+  opacity: clamp(0, calc(1.35 - var(--progress) * 0.65), 1);
+  transform:
+    translate(-50%, -50%)
+    translate(calc(var(--x) * var(--spread)), calc(var(--y) * var(--spread)))
+    rotate(calc(var(--angle) * (1 + var(--progress) * 0.3)))
+    scale(var(--scale));
+}
+
+.frame img { object-fit: cover; object-position: var(--focus) center; }
+
+.ring {
+  --scale: clamp(0.29, calc(1050 / (1050 - var(--depth) - var(--progress) * 1160)), 1.64);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 105vmin;
+  aspect-ratio: 1;
+  border: 1px solid #e8dbff70;
+  border-radius: 50%;
+  opacity: clamp(0, calc((var(--progress) - 0.12) * 2), 0.7);
+  transform: translate(-50%, -50%) scale(var(--scale));
+}
+
+.lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(990px, 100%);
+  text-align: center;
+  opacity: clamp(0, calc((1.01 - var(--progress)) * 2.65), 1);
+  transform: translateY(calc(var(--progress) * -24px)) scale(calc(1 - var(--progress) * 0.06));
+}
+
+.lead:focus-within { opacity: 1; }
+.stage[data-in-tunnel] .lead:focus-within :is(h1, em, p, .explore) { color: #fff4e8; }
+
+.coda {
+  display: grid;
+  place-items: center;
+  width: clamp(51px, 5.3vw, 72px);
+  aspect-ratio: 1;
+  margin-bottom: 15px;
+  padding: 5px;
+  border: 1px solid #f0dfda;
+  border-radius: 50%;
+  background: #f3e7e2;
+}
+
+.lead h1 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: clamp(53px, 7.05vw, 104px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+  text-wrap: balance;
+}
+
+.lead em { color: #5e4176; font-style: normal; }
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: #5b4868;
+  font-size: 11px;
+  font-weight: 790;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.description {
+  max-width: 540px;
+  margin: 20px 0 0;
+  color: #4a4652;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; margin-top: 21px; }
+.actions :global(.button) { padding-inline: 19px; }
+.stage[data-in-tunnel] .lead:not(:focus-within) .actions { visibility: hidden; }
+
+.actions .explore {
+  border-color: #5a416b46;
+  background: #fbf8f399;
+  color: #443554;
+}
+.actions .explore:hover { border-color: #705283; background: #f2eaf5; }
+.stage[data-in-tunnel] .lead:focus-within .explore { border-color: #e8dbff70; background: #3a3149; }
+
+.scrollCue {
+  position: absolute;
+  bottom: clamp(16px, 4.1vh, 36px);
+  left: 50%;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  color: #554f64;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: clamp(0, calc(1 - var(--progress) * 5), 1);
+  transform: translateX(-50%);
+}
+
+.scrollCue svg { width: 14px; height: 14px; }
+.hero[data-tunnel-ready] .scrollCue { display: flex; }
+
+@media (max-width: 850px) {
+  .lead h1 { font-size: clamp(49px, 8.25vw, 71px); }
+  .veil { background: radial-gradient(ellipse 52% 43% at 50% 49%, var(--paper) 42%, #fbf8f3ed 72%, #fbf8f300 100%); }
+}
+
+@media (max-width: 620px) {
+  .stage { padding: 98px 15px 65px; min-height: max(570px, 96svh); }
+  .lead h1 { font-size: clamp(35px, 9.5vw, 55px); }
+  .coda { margin-bottom: 12px; }
+  .eyebrow { margin-bottom: 12px; font-size: 10px; }
+  .description { max-width: 320px; margin-top: 15px; }
+  .actions { margin-top: 17px; }
+  .actions :global(.button) { min-height: 43px; padding-inline: 11px; font-size: 12px; }
+  .actions :global(.button) svg { width: 13px; height: 13px; }
+  .frame { width: clamp(135px, var(--card-width), 190px); opacity: clamp(0.55, calc(0.75 + var(--progress)), 0.95); }
+  .veil { background: radial-gradient(ellipse 61% 45% at 50% 48%, var(--paper) 38%, #fbf8f3f5 67%, #fbf8f300 100%); }
+  .hero[data-tunnel-ready] .scrollCue { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-tunnel-ready] .scrollCue { display: none; }
+}

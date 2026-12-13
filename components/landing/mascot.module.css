@@ -1,0 +1,12 @@
+.mascot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 10px 12px #22252b18);
+}
+
+.mascotShader {
+  position: absolute;
+  inset: 0;
+  mask: url("/art/composr-coda-ink.svg") center / 100% 100% no-repeat;
+}

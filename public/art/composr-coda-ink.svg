@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Coda — composr mascot</title>
+  <desc id="desc">A small floating sound creature with a curled musical antenna, a waveform tail and two friendly eyes. Transparent background.</desc>
+  <g id="coda-body">
+    <path id="silhouette" fill="#22252B" fill-rule="evenodd" d="M124 23C141 23 155 32 163 45C168 53 174 55 183 51L194 46C203 42 212 49 210 59C207 74 196 85 180 89C195 101 205 119 207 140L220 124C225 118 233 120 236 126C238 130 237 134 234 138L215 166C208 176 199 180 190 176C177 201 150 220 117 220C70 220 32 186 32 142C32 103 58 73 94 63C88 51 92 38 102 30C108 25 116 23 124 23ZM94 124C87.4 124 82 129.4 82 136V145C82 151.6 87.4 157 94 157C100.6 157 106 151.6 106 145V136C106 129.4 100.6 124 94 124ZM146 124C139.4 124 134 129.4 134 136V145C134 151.6 139.4 157 146 157C152.6 157 158 151.6 158 145V136C158 129.4 152.6 124 146 124Z"/>
+  </g>
+</svg>

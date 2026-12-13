@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/theme-neutral/fonts.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--color-background-body);
+  --color-foreground: var(--color-text-primary);
+  --color-card-foreground: var(--color-text-primary);
+  --color-popover-foreground: var(--color-text-primary);
+  --color-primary-foreground: var(--color-on-dark);
+  --background-color-secondary: var(--color-background-muted);
+  --color-secondary-foreground: var(--color-text-primary);
+  --color-muted-foreground: var(--color-text-secondary);
+  --background-color-accent: var(--color-background-muted);
+  --color-accent-foreground: var(--color-text-primary);
+  --color-input: var(--color-border-control);
+  --color-ring: #697cba;
+  --color-destructive: var(--color-error);
+  --color-destructive-foreground: var(--color-on-error);
+}
+
+@layer base {
+  :root {
+    --ink: #22252b;
+    --cream: #fff4e8;
+    --font-body: "DM Sans Variable", Arial, sans-serif;
+    --font-heading: "Manrope Variable", "DM Sans Variable", Arial, sans-serif;
+    --font-wordmark: "Playwrite US Trad Variable", "Segoe Script", cursive;
+  }
+
+  body {
+    min-height: 100svh;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 106px;
+}
+
+:focus-visible {
+  outline: 2px solid #6b54ac;
+  outline-offset: 4px;
+}
+
+#main-content:focus { outline: none; }
+
+.skip-link {
+  position: fixed;
+  z-index: 25;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-160%);
+  border-radius: 12px;
+  background: #fff4e8;
+  color: #22252b;
+  padding: 10px 15px;
+  font-weight: 750;
+}
+
+.skip-link:focus { transform: none; }
+
+.site-container {
+  width: min(1200px, calc(100% - 72px));
+  margin-inline: auto;
+}
+
+.section-label {
+  margin: 0 0 13px;
+  color: #504566;
+  font-size: 12px;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 49px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 730;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.button svg { width: 15px; height: 15px; flex-shrink: 0; }
+.button-dark { background: #22252b; color: #fff4e8; }
+.button-dark:hover { background: #513f75; color: #fff4e8; }
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 84px; }
+  .site-container { width: calc(100% - 40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
